@@ -1,0 +1,20 @@
+{
+  "name": "Лапка — Дрессировка животных",
+  "short_name": "Лапка",
+  "description": "Дневник тренировок, пошаговые уроки и программы дрессировки для собак, кошек и других питомцев.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF7F2",
+  "theme_color": "#265E46",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
