@@ -1,0 +1,1137 @@
+/* ==========================================================================
+   Лапка — Стили экранов и специализированных модулей
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   PetSwitcher (переключатель питомца в боковой панели / шапке)
+   -------------------------------------------------------------------------- */
+
+.pet-switcher {
+  position: relative;
+  width: 100%;
+}
+
+.pet-switcher-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  text-align: left;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.pet-switcher-trigger:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.pet-switcher-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pet-switcher-name {
+  display: block;
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pet-switcher-meta {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pet-switcher-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  min-width: 236px;
+  padding: 6px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  z-index: var(--z-dropdown);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  animation: modalRise var(--transition-fast) ease-out;
+}
+
+.pet-switcher-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  text-align: left;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  transition: background-color var(--transition-fast);
+}
+
+.pet-switcher-option:hover {
+  background-color: var(--bg-subtle);
+}
+
+.pet-switcher-option.active,
+.pet-switcher-option.selected {
+  background-color: var(--accent-pine-soft);
+  color: var(--accent-pine);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   TodayView — Главный экран «Сегодня»
+   -------------------------------------------------------------------------- */
+
+.hero-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+  gap: 28px;
+  align-items: center;
+  padding: 28px 30px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.hero-content h1,
+.hero-content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+  line-height: 1.2;
+}
+
+.hero-content p {
+  color: var(--text-secondary);
+  max-width: 54ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.hero-media {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  max-height: 290px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-paper);
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.stat-tile {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-tile-value,
+.stat-tile strong {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-tile-label,
+.stat-tile span {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.today-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lesson-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.lesson-row:hover {
+  border-color: var(--border-strong);
+}
+
+.lesson-row-active {
+  background-color: var(--accent-pine-soft);
+  border-color: hsla(154, 42%, 26%, 0.28);
+}
+
+.lesson-row-done {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-hairline);
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   PetsView — Профили питомцев и досье
+   -------------------------------------------------------------------------- */
+
+.pets-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.35fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.pets-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.pet-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 16px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.pet-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-xs);
+}
+
+.pet-card.selected {
+  background-color: var(--accent-pine-soft);
+  border-color: var(--accent-pine);
+  box-shadow: var(--shadow-sm);
+}
+
+.pet-dossier {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pet-dossier-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.pet-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pet-meta-item {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pet-meta-item small,
+.pet-meta-item span {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.pet-meta-item strong {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.mastery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mastery-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  font-size: var(--text-sm);
+}
+
+/* --------------------------------------------------------------------------
+   ProgramsView — Учебные программы
+   -------------------------------------------------------------------------- */
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+}
+
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.program-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-top-width: 4px;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.program-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.program-accent-pine {
+  border-top-color: var(--accent-pine);
+}
+
+.program-accent-terracotta {
+  border-top-color: var(--accent-terracotta);
+}
+
+.program-accent-ochre {
+  border-top-color: var(--accent-ochre);
+}
+
+.program-accent-slate {
+  border-top-color: var(--accent-slate);
+}
+
+.program-detail {
+  padding-top: 14px;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.syllabus-week {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.syllabus-lesson {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+}
+
+/* --------------------------------------------------------------------------
+   LibraryView — База упражнений и гид «Как дрессировать»
+   -------------------------------------------------------------------------- */
+
+.tab-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  align-self: flex-start;
+}
+
+.tab-btn {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.tab-btn.active {
+  background-color: var(--bg-surface);
+  color: var(--accent-pine);
+  box-shadow: var(--shadow-xs);
+  font-weight: 700;
+}
+
+.search-box {
+  position: relative;
+  flex: 1 1 260px;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+}
+
+.search-box svg {
+  position: absolute;
+  left: 13px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-box .input {
+  padding-left: 38px;
+}
+
+.exercises-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.exercise-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.exercise-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.guides-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 1.55fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.guide-nav {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: sticky;
+  top: 20px;
+}
+
+.guide-nav button,
+.guide-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  text-align: left;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.guide-nav button:hover,
+.guide-nav-item:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.guide-nav button.active,
+.guide-nav-item.active {
+  background-color: var(--accent-pine-soft);
+  color: var(--accent-pine);
+  border-color: hsla(154, 42%, 26%, 0.16);
+  font-weight: 700;
+}
+
+.guide-article {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xl);
+  padding: 28px 30px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.guide-article h2 {
+  font-size: 1.65rem;
+}
+
+.guide-article h3 {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.guide-article ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.guide-callout {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-pine-soft);
+  border-left: 4px solid var(--accent-pine);
+  color: var(--text-primary);
+  font-size: var(--text-base);
+}
+
+.do-dont-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.do-box,
+.dont-box {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+}
+
+.do-box {
+  background-color: var(--accent-pine-soft);
+  border-color: hsla(154, 42%, 26%, 0.22);
+}
+
+.dont-box {
+  background-color: var(--accent-terracotta-soft);
+  border-color: hsla(18, 72%, 52%, 0.22);
+}
+
+.do-box ul,
+.dont-box ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--text-sm);
+}
+
+/* --------------------------------------------------------------------------
+   ProgressView — Аналитика, график, журнал и экспорт JSON
+   -------------------------------------------------------------------------- */
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.kpi-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-value,
+.kpi-card strong {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-label,
+.kpi-card span {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.chart-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.activity-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-svg text {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  fill: var(--text-muted);
+}
+
+.session-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.session-log-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 18px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.backup-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 18px 20px;
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+}
+
+/* --------------------------------------------------------------------------
+   ExerciseModal — Детали упражнения
+   -------------------------------------------------------------------------- */
+
+.steps-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.step-item {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 12px 14px;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+}
+
+.mistakes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mistake-item {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-terracotta-soft);
+  border: 1px solid hsla(18, 72%, 52%, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: var(--text-sm);
+}
+
+/* --------------------------------------------------------------------------
+   SessionRunnerView — Студия проведения тренировки
+   -------------------------------------------------------------------------- */
+
+.runner-shell {
+  min-height: 100vh;
+  background-color: var(--bg-paper);
+  display: flex;
+  flex-direction: column;
+}
+
+.runner-topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 24px;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.runner-layout {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 24px 24px 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.9fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.runner-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.runner-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 78px;
+  min-width: 0;
+}
+
+.checklist-box {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checklist-box label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.checklist-box input[type='checkbox'] {
+  margin-top: 3px;
+  accent-color: var(--accent-pine);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.step-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cue-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.cue-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.troubleshoot-box {
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-ochre-soft);
+  border: 1px solid hsla(38, 76%, 46%, 0.3);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+}
+
+.clicker-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xl);
+  padding: 18px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.clicker-btn {
+  width: 100%;
+  min-height: 76px;
+  padding: 14px 20px;
+  border-radius: var(--radius-lg);
+  background-color: var(--accent-pine);
+  color: var(--text-on-accent);
+  border: 2px solid var(--accent-pine-hover);
+  box-shadow: 0 4px 0 var(--accent-pine-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  font-size: var(--text-md);
+  font-weight: 700;
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color var(--transition-fast);
+}
+
+.clicker-btn:hover {
+  background-color: var(--accent-pine-hover);
+}
+
+.clicker-btn:active,
+.clicker-btn.active,
+.clicker-btn.clicked {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--accent-pine-hover);
+}
+
+.timer-display {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.rep-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.rep-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.rep-btn:active {
+  transform: scale(0.97);
+}
+
+.rep-btn-success {
+  background-color: var(--accent-pine-soft);
+  border-color: hsla(154, 42%, 26%, 0.28);
+  color: var(--accent-pine-hover);
+}
+
+.rep-btn-success:hover {
+  background-color: hsla(150, 34%, 88%, 1);
+}
+
+.rep-btn-assist {
+  background-color: var(--accent-ochre-soft);
+  border-color: hsla(38, 76%, 46%, 0.34);
+  color: hsl(34, 72%, 28%);
+}
+
+.rep-btn-assist:hover {
+  background-color: hsla(40, 75%, 88%, 1);
+}
+
+.rep-btn-miss {
+  background-color: var(--danger-soft);
+  border-color: hsla(4, 68%, 48%, 0.28);
+  color: var(--danger);
+}
+
+.rep-btn-miss:hover {
+  background-color: hsla(4, 70%, 91%, 1);
+}
+
+.rep-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+}
+
+.session-complete-card {
+  width: 100%;
+  max-width: 680px;
+  margin: 24px auto;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mood-selector {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mood-btn {
+  padding: 10px 6px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-paper);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.mood-btn:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-subtle);
+}
+
+.mood-btn.active,
+.mood-btn.selected,
+.mood-btn[aria-pressed='true'] {
+  background-color: var(--accent-pine-soft);
+  border-color: var(--accent-pine);
+  color: var(--accent-pine);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   Адаптивность экранов (<= 860px и <= 560px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .mobile-header .pet-switcher {
+    width: auto;
+    max-width: 210px;
+  }
+
+  .mobile-header .pet-switcher-menu {
+    left: auto;
+    right: 0;
+  }
+
+  .hero-banner {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .hero-media {
+    max-height: 230px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .stat-strip,
+  .kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .today-grid,
+  .pets-layout,
+  .programs-grid,
+  .exercises-grid,
+  .guides-layout,
+  .do-dont-grid,
+  .runner-layout,
+  .pet-meta-grid,
+  .mastery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-nav {
+    position: static;
+  }
+
+  .guide-article {
+    padding: 20px;
+  }
+
+  .runner-topbar {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+  }
+
+  .runner-layout {
+    padding: 16px 14px 36px;
+  }
+
+  .runner-sidebar {
+    position: static;
+  }
+
+  .session-complete-card {
+    margin: 14px auto;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 540px) {
+  .stat-strip,
+  .kpi-row {
+    grid-template-columns: 1fr;
+  }
+
+  .mood-selector {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lesson-row,
+  .syllabus-lesson,
+  .session-log-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

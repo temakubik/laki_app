@@ -1,0 +1,22 @@
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Web outputs & dependencies
+web/node_modules/
+web/dist/
+web/dist-standalone/
+
+# Android (planned)
+android/.gradle/
+android/build/
+android/local.properties

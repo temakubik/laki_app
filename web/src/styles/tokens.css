@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Лапка — Дизайн-система «Полевой дневник кинолога»
+   Токены: тёплая бумага, хвоя, терракота, охра, спокойный сланец.
+   ========================================================================== */
+
+:root {
+  /* Поверхности и бумага */
+  --bg-paper: hsl(38, 33%, 97%);        /* #FAF7F2 */
+  --bg-surface: hsl(38, 40%, 99.5%);    /* Почти чистый тёплый лист */
+  --bg-muted: hsl(35, 24%, 93%);        /* Тёплый песок для второстепенных плашек */
+  --bg-subtle: hsl(35, 20%, 95.5%);     /* Мягкая подложка */
+  --bg-hover: hsl(36, 26%, 91%);
+
+  /* Типографика / чернила */
+  --text-primary: hsl(24, 18%, 14%);    /* Тёплый эспрессо / чернила */
+  --text-secondary: hsl(25, 11%, 38%);  /* Тёплый серо-коричневый */
+  --text-muted: hsl(25, 9%, 52%);       /* Приглушённые подписи */
+  --text-on-accent: hsl(38, 40%, 99%);
+
+  /* Основные акценты */
+  --accent-pine: hsl(154, 42%, 26%);
+  --accent-pine-hover: hsl(154, 45%, 21%);
+  --accent-pine-soft: hsl(150, 32%, 93%);
+
+  --accent-terracotta: hsl(18, 72%, 52%);
+  --accent-terracotta-hover: hsl(18, 74%, 44%);
+  --accent-terracotta-soft: hsl(18, 65%, 94%);
+
+  --accent-ochre: hsl(38, 76%, 46%);
+  --accent-ochre-soft: hsl(40, 75%, 93%);
+
+  --accent-slate: hsl(205, 32%, 38%);
+  --accent-slate-soft: hsl(205, 35%, 94%);
+
+  --danger: hsl(4, 68%, 48%);
+  --danger-hover: hsl(4, 72%, 40%);
+  --danger-soft: hsl(4, 70%, 95%);
+
+  /* Контуры */
+  --border-hairline: hsl(34, 20%, 88%);
+  --border-strong: hsl(32, 18%, 78%);
+  --focus-ring: hsla(154, 42%, 26%, 0.28);
+
+  /* Шрифты */
+  --font-display: 'Lora', Georgia, serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Шкала типографики */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.84375rem;   /* 13.5px */
+  --text-base: 0.9375rem;  /* 15px */
+  --text-md: 1.0625rem;    /* 17px */
+  --text-lg: 1.25rem;      /* 20px */
+  --text-xl: 1.5625rem;    /* 25px */
+  --text-2xl: 2rem;        /* 32px */
+
+  /* Скругления */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-full: 9999px;
+
+  /* Тёплые мягкие тени */
+  --shadow-xs: 0 1px 2px hsla(24, 24%, 18%, 0.04);
+  --shadow-sm: 0 2px 8px hsla(24, 24%, 18%, 0.05), 0 1px 2px hsla(24, 24%, 18%, 0.04);
+  --shadow-md: 0 8px 24px hsla(24, 24%, 18%, 0.07), 0 2px 6px hsla(24, 24%, 18%, 0.04);
+  --shadow-lg: 0 18px 42px hsla(24, 24%, 18%, 0.12), 0 4px 12px hsla(24, 24%, 18%, 0.05);
+
+  /* Переходы */
+  --transition-fast: 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 340ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Размеры каркаса */
+  --sidebar-width: 264px;
+  --content-max-width: 1120px;
+  --mobile-header-height: 60px;
+  --mobile-nav-height: 68px;
+
+  /* Слои */
+  --z-sticky: 20;
+  --z-dropdown: 40;
+  --z-modal: 80;
+  --z-toast: 100;
+}
